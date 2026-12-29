@@ -16,7 +16,7 @@ spec:
         image: ghcr.io/jsh0611/cancer-reg-api:fd4f287dcb07fac5a1ea401b6230df35023e4ba3
         env:
         - { name: MLFLOW_TRACKING_URI, value: "http://172.31.46.137:5000" }
-        - { name: MODEL_URI, value: "models:/s000-cancer@champion" }
+        - { name: MODEL_URI, value: "models:/s20245246-cancer@champion" }
         ports: [{ containerPort: 8000 }]
         resources:
           requests: { cpu: 200m, memory: 384Mi }
