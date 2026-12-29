@@ -1,7 +1,4 @@
-SHA=$(git ls-remote https://github.com/$GH/cancer-reg-api.git refs/heads/main | cut -f1)
-PRIV=$(hostname -I | awk '{print $1}')
-clear
-cat <<EOF
+# CD 시연용: Argo CD가 이 파일을 보고 서버(k3s)를 맞춘다. 교육용, 진단 사용 불가
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -16,14 +13,14 @@ spec:
     spec:
       containers:
       - name: api
-        image: ghcr.io/${GH,,}/cancer-reg-api:$SHA
+        image: ghcr.io/jsh0611/cancer-reg-api:fd4f287dcb07fac5a1ea401b6230df35023e4ba3
         env:
-        - { name: MLFLOW_TRACKING_URI, value: "http://$PRIV:5000" }
-        - { name: MODEL_URI, value: "models:/s20245246-cancer@champion" }
+        - { name: MLFLOW_TRACKING_URI, value: "http://172.31.46.137:5000" }
+        - { name: MODEL_URI, value: "models:/s000-cancer@champion" }
         ports: [{ containerPort: 8000 }]
         resources:
           requests: { cpu: 200m, memory: 384Mi }
-          limits: { cpu: 500m, memory: 768Mi }
+          limits:   { cpu: 500m, memory: 768Mi }
         readinessProbe:
           httpGet: { path: /health, port: 8000 }
           initialDelaySeconds: 20
@@ -38,4 +35,3 @@ spec:
   selector: { app: reg-api }
   ports:
   - { port: 8000, targetPort: 8000, nodePort: 30081 }
-EOF
